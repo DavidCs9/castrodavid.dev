@@ -1,20 +1,11 @@
 # castrodavid.dev
 
-Index of the apps running on `castrodavid.dev` subdomains. Built with [Astro](https://astro.build).
-
-## Add an app
-
-Add an entry to `src/data/apps.ts`. Apps with `access: 'login'` are listed under "login required".
-
-## Commands
-
-```bash
-pnpm install
-pnpm dev      # http://localhost:4321
-pnpm build    # outputs to dist/
-pnpm format
-```
+Plain HTML index of the apps on `castrodavid.dev` subdomains. No framework, no build. To add an app, copy an `<li>` in `index.html`.
 
 ## Deploy
 
-Every push to `main` builds the site, syncs `dist/` to S3 (deleting anything else in the bucket) and invalidates CloudFront.
+```bash
+aws s3 cp index.html s3://castrodavid-dev/
+aws s3 cp favicon.svg s3://castrodavid-dev/
+aws cloudfront create-invalidation --distribution-id EV84ZPG4PX5VS --paths "/*"
+```
